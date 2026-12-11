@@ -3,10 +3,13 @@ Django settings for ecommerce_backend project.
 """
 
 from pathlib import Path
+import os
+from dotenv import load_dotenv
 
 BASE_DIR = Path(__file__).resolve().parent.parent
+load_dotenv(BASE_DIR / ".env")
 
-SECRET_KEY = 'django-insecure-h6u)qv5qmhl)=z5&zf%hd!koqk@y_5ga-^-!i5xtvr+8f6#29c'
+SECRET_KEY = os.getenv("DJANGO_SECRET_KEY")
 
 DEBUG = True
 
